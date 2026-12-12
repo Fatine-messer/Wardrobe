@@ -30,30 +30,95 @@ class Wardrobe:
             
             
     
-    def search_clothes(self):
-        pass
+    def search_clothes(self, keyword):
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = """
+                SELECT id, name, type_clothes, season, washed
+                FROM clothes
+                WHERE name LIKE ?
+                """
+                cursor.execute(query, (f"%{keyword}%",))
+                rows = cursor.fetchall()
+                return rows
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
     
-    def delete_clothes(self):
-        pass
+    def delete_clothes(self, clothes_id):
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = "DELETE FROM clothes WHERE id = ?"
+                cursor.execute(query,(clothes_id,))
+                dbconnectie.commit()
+                return cursor.rowcount
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
     
-    def update_clothes(self):
-        pass
+    def update_clothes(self, clothes_id, name=None, type_clohes=None, season=None, washed=None):
+        checks = [name, type_clohes, season, washed]
+        change = []
+        parameters = []
+        for check in checks:
+            if check != None:
+                change.append(check)
+        
+        parameters.append(clothes_id)
+        query = f"UPDATE clothes SET {', '.join(change)} WHERE id = ?"
+        
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                cursor.execute(query, tuple(parameters))
+                dbconnectie.commit()
+                return cursor.rowcount
+            except sqlite3.Error as e:
+                print(f"Database fout: {e}")
+                return 0
     
     def list_clothes(self):
-        with sqlite3.connect(self.db_path) as dbconnectie:
-            cursor = dbconnectie.cursor()
-            query = "SELECT id, name, type_clothes, season, washed FROM clothes"
-            cursor.execute(query)
-            rows = cursor.fetchall()
-            return rows
+        try: 
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = "SELECT id, name, type_clothes, season, washed FROM clothes"
+                cursor.execute(query)
+                rows = cursor.fetchall()
+                return rows
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
     
-    def wash_clothes(self):
-        pass
+    def wash_clothes(self, clothes_id):
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = "UPDATE clothes SET washed = ? WHERE id = ?"
+                cursor.execute(query,(1, clothes_id))
+                dbconnectie.commit()
+                rows = cursor.rowcount
+                return rows
+        except sqlite3.Error as e: 
+            print(f"Database fout: {e}")
     
     def washed_clothes(self):
-        pass
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = "SELECT id, name, type_clothes, season, washed FROM clothes WHERE washed = ?"
+                cursor.execute(query,(1,))
+                rows = cursor.fetchall()
+                return rows
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
     
     def dirty_clothes(self):
-        pass
-    
+        try:
+            with sqlite3.connect(self.db_path) as dbconnectie:
+                cursor = dbconnectie.cursor()
+                query = "SELECT id, name, type_clothes, season, washed FROM clothes WHERE washed = ?"
+                cursor.execute(query,(0,))
+                rows = cursor.fetchall()
+                return rows
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
     
