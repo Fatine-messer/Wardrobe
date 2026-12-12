@@ -1,12 +1,17 @@
 
 class Wardrobe:
     
-    def __init__(self):
-        database = []
-        pass
+    def __init__(self, clothes):
+        self.database = []
+        self.clothes = clothes
     
-    def addClothes(self):
-        pass
+    def addClothes(self, clothes):
+        if clothes.lower() in self.database:
+            print("It already exists.")
+        else:
+            self.database.append(clothes.lower())
+            
+            
     
     def searchClothes(self):
         pass
