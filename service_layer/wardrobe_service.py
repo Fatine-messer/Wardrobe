@@ -56,26 +56,36 @@ class Wardrobe:
         except sqlite3.Error as e:
             print(f"Database fout: {e}")
     
-    def update_clothes(self, clothes_id, name=None, type_clohes=None, season=None, washed=None):
-        checks = [name, type_clohes, season, washed]
+    def update_clothes(self, clothes_id, name=None, type_clothes=None, season=None, washed=None):
+        checks = [
+            ("name = ?", name),
+            ("type_clothes = ?", type_clothes),
+            ("season = ?", season),
+            ("washed = ?", washed),
+        ]
         change = []
         parameters = []
-        for check in checks:
-            if check != None:
-                change.append(check)
-        
+
+        for col, value in checks:
+            if value is not None:
+                change.append(col)
+                parameters.append(value)
+
+        if not change:
+            return 0
+
         parameters.append(clothes_id)
         query = f"UPDATE clothes SET {', '.join(change)} WHERE id = ?"
-        
+
         try:
             with sqlite3.connect(self.db_path) as dbconnectie:
                 cursor = dbconnectie.cursor()
                 cursor.execute(query, tuple(parameters))
                 dbconnectie.commit()
                 return cursor.rowcount
-            except sqlite3.Error as e:
-                print(f"Database fout: {e}")
-                return 0
+        except sqlite3.Error as e:
+            print(f"Database fout: {e}")
+            return 0
     
     def list_clothes(self):
         try: 
