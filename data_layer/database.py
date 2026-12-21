@@ -21,3 +21,6 @@ def create_tables(db_path):
                 """
         cursor.execute(query)
         cursor.execute(query_twee)
+        connection.commit()
+        
+    
