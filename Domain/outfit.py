@@ -6,5 +6,5 @@ from dataclasses import dataclass
 class Outfit:
     id: int
     name: str
-    occasion: str()
+    occasion: str
     
