@@ -1,29 +1,43 @@
+def menu_line(text):
+    print(f"| {text:^28} |")
+
+
 def show_menu():
-    print("\n|===== MY WARDROBE =====|")
+    print("\n" + "=" * 32)
 
-    print("\n|--- CLOTHES ---        |")
-    print("|1. Add clothes        |")
-    print("|2. View all clothes")
-    print("|3. Search clothes")
-    print("|4. Update clothes")
-    print("|5. Delete clothes")
-    print("|6. Wash clothes")
-    print("|7. View washed clothes")
-    print("|8. View dirty clothes")
+    menu_line("MY WARDROBE")
+    menu_line("")
 
-    print("\n|--- OUTFITS ---")
-    print("9. Add outfit")
-    print("10. View all outfits")
-    print("11. Search outfit")
-    print("12. Update outfit")
-    print("13. Delete outfit")
-    print("14. Random outfit")
+    menu_line("CLOTHES")
+    menu_line("")
+    menu_line("1. Add clothes")
+    menu_line("2. View all clothes")
+    menu_line("3. Search clothes")
+    menu_line("4. Update clothes")
+    menu_line("5. Delete clothes")
+    menu_line("6. Wash clothes")
+    menu_line("7. View washed clothes")
+    menu_line("8. View dirty clothes")
 
-    print("\n--- REPORTS ---")
-    print("15. Export wardrobe to CSV")
+    menu_line("")
+    menu_line("OUTFITS")
+    menu_line("")
+    menu_line("9. Add outfit")
+    menu_line("10. View all outfits")
+    menu_line("11. Search outfit")
+    menu_line("12. Update outfit")
+    menu_line("13. Delete outfit")
+    menu_line("14. Random outfit")
 
-    print("\n0. Exit")
-    
+    menu_line("")
+    menu_line("REPORTS")
+    menu_line("")
+    menu_line("15. Export wardrobe to CSV")
+
+    menu_line("")
+    menu_line("0. Exit")
+    print("=" * 32)
+
 
 
 show_menu()
