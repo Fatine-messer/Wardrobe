@@ -2,6 +2,7 @@ from service_layer.wardrobe_service import Wardrobe
 from service_layer.outfit_service import OutfitService
 from Domain.clothing import Clothes
 from Domain.outfit import Outfit
+import csv
 
 
 def menu_line(text):
@@ -133,7 +134,18 @@ def start_menu():
     
             
         elif (choice == "5"):
-            pass
+            try:
+                clothes_id = int(input("Clothing ID to delete: "))
+        
+                result = wardrobe.delete_clothes(clothes_id)
+        
+                if result:
+                    print("Clothing deleted successfully!")
+                else:
+                    print("Clothing not found.")
+
+            except ValueError:
+                print("Please enter a valid ID.")
             
             
         elif (choice == "6"):
@@ -167,7 +179,7 @@ def start_menu():
             if clothes:
                 for item in clothes:
                     print(item)
-                else:
+            else:
                     print("No dirty clothes found.")
             
         
@@ -206,16 +218,16 @@ def start_menu():
         
         elif (choice == "12"):
             try:
-                clothes_id = int(input("Clothing ID: "))
+                outfit_id = int(input("Outfit ID: "))
         
                 name = input("New name (Enter to skip): ").strip()
-                ocassion = input("New type (Enter to skip): ").strip()
+                occasion  = input("New type (Enter to skip): ").strip()
 
 
                 result = outfit_service.update_outfit(
-                    clothes_id,
+                    outfit_id,
                     name=name or None,
-                    ocassion=ocassion or None,
+                    occasion =occasion  or None,
                 )
 
                 if result:
@@ -227,16 +239,39 @@ def start_menu():
                 print("Please enter a valid ID.")
         
         elif (choice == "13"):
-            pass
+            try:
+                outfit_id = int(input("Outfit ID to delete: "))
+        
+                result = outfit_service.delete_outfit(outfit_id)
+        
+                if result:
+                    print("Outfit deleted successfully!")
+                else:
+                    print("Outfit not found.")
+
+            except ValueError:
+                print("Please enter a valid ID.")
         
         elif (choice == "14"):
-            pass
+            outfit = outfit_service.random_outfit()
+        
+            if outfit:
+                print(f"Your random outfit: {outfit}")
+            else:
+                print("No outfits available.")
         
         elif (choice == "15"):
-            pass
+            clothes = wardrobe.list_clothes()
+
+            if clothes is None:
+                print("Could not retrieve clothes.")
+                   
+            else:
+                with open("wardrobe_report.csv", "w", newline="", encoding="utf-8") as file:
+                   writer = csv.writer(file)
         
-    
+                   writer.writerow(["ID", "Name", "Type", "Season", "Washed"])
+                   writer.writerows(clothes)
         
-        
-        else:
-            print("Invalid option.")
+                print("Wardrobe exported successfully!")
+
