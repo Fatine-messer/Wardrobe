@@ -1,7 +1,7 @@
 # WARDROBE SYSTEEM
 
-## 1. bedoeling is van de applicatie
-Wardrobe is applicatie waarmee gebruikers hun kleding en outfits digitaal kunnen beheren.
+## 1. Bedoeling is van de applicatie
+Wardrobe is een applicatie waarmee gebruikers hun kleding en outfits digitaal kunnen beheren.
 Het doel van deze applicatie is om het gemakkelijker te maken om kleding te kiezen. 
 In plaats van elke ochtend in de kast te zoeken, kan de gebruiker eenvoudig bekijken welke kleding beschikbaar zijn.
 De applicatie houdt ook bij welke kledingstukken gewassen zijn en welke nog gewassen moeten worden.
