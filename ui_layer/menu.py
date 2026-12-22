@@ -184,13 +184,47 @@ def start_menu():
             
         
         elif (choice == "10"):
-            pass
+            outfits = outfit_service.list_outfits()
+
+            if outfits:
+                for outfit in outfits:
+                    print(outfit)
+            else:
+                print("Your wardrobe is empty.")
         
         elif (choice == "11"):
-            pass
+            keyword = input("Search outfit name: ").strip()
+            
+            results = outfit_service.search_outfit(keyword)
+            
+            if results:
+                for outfit in results:
+                    print(outfit)
+            else: 
+                print("No outfit found.")
+    
         
         elif (choice == "12"):
-            pass
+            try:
+                clothes_id = int(input("Clothing ID: "))
+        
+                name = input("New name (Enter to skip): ").strip()
+                ocassion = input("New type (Enter to skip): ").strip()
+
+
+                result = outfit_service.update_outfit(
+                    clothes_id,
+                    name=name or None,
+                    ocassion=ocassion or None,
+                )
+
+                if result:
+                    print("Outfit updated successfully!")
+                else:
+                    print("No Outfit updated.")
+
+            except ValueError:
+                print("Please enter a valid ID.")
         
         elif (choice == "13"):
             pass
