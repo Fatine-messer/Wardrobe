@@ -47,9 +47,9 @@ def show_menu():
 
 
 
-def start_menu():
-    wardrobe = Wardrobe("wardrobe.db")
-    outfit_service = OutfitService("wardrobe.db")
+def start_menu(db_path):
+    wardrobe = Wardrobe(db_path)
+    outfit_service = OutfitService(db_path)
     
     while True:
         show_menu()
@@ -185,7 +185,7 @@ def start_menu():
         
         elif (choice == "9"):
             name = input("Outfit name: ")
-            occasion = input("ocassion: ")
+            occasion = input("Occasion: ")
         
             outfit = Outfit(None, name, occasion)
             
@@ -221,7 +221,7 @@ def start_menu():
                 outfit_id = int(input("Outfit ID: "))
         
                 name = input("New name (Enter to skip): ").strip()
-                occasion  = input("New type (Enter to skip): ").strip()
+                occasion  = input("New occasion (Enter to skip): ").strip()
 
 
                 result = outfit_service.update_outfit(
