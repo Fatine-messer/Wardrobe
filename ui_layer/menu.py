@@ -40,5 +40,20 @@ def show_menu():
 
 
 
-show_menu()
-
+def start_menu():
+    while True:
+        show_menu()
+        
+        choice = input("\nChoose an option: ").strip()
+        
+        if (choice == "0"):
+            print("Goodbye.")
+        
+        elif (choice == "1"):
+            print("Add Clothes selected")
+            
+        elif (choice == "2"):
+            print("View clothes selected")
+            
+        else:
+            print("Invalid option.")
