@@ -27,7 +27,7 @@ class Wardrobe:
         return self.repository.washed_clothes()
     
     def dirty_clothes(self):
-        return self.repository.dirty_clothes
+        return self.repository.dirty_clothes()
     
     
     
