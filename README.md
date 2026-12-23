@@ -39,7 +39,7 @@ Een outfit bestaat momenteel uit een naam en een gelegenheid.
 
 ### Rapportering
 
-15. De kledinggegevens exporteren naar een CSV-bestand.
+    15. De kledinggegevens exporteren naar een CSV-bestand.
 
 Het bestand heet `wardrobe_report.csv`.
 
